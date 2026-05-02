@@ -1,0 +1,55 @@
+/* ==============================================
+   hero.css
+   Hero section: fade-slide-up animations,
+   typing cursor, and ambient blobs
+   ============================================== */
+
+
+/* ── Fade-Slide-Up Keyframe ──────────────────── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base animation class applied to all hero children */
+.hero-anim {
+  animation: fadeSlideUp 0.9s ease forwards;
+}
+
+/* Staggered delays — each child animates in sequence */
+.hero-anim-d1 { animation-delay: 0.15s; opacity: 0; }
+.hero-anim-d2 { animation-delay: 0.35s; opacity: 0; }
+.hero-anim-d3 { animation-delay: 0.55s; opacity: 0; }
+.hero-anim-d4 { animation-delay: 0.75s; opacity: 0; }
+
+
+/* ── Typing Cursor ───────────────────────────── */
+#typed-cursor {
+  display: inline-block;
+  width: 3px;
+  background: #a855f7;
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+
+/* ── Ambient Background Blobs ────────────────── */
+/* Soft blurred circles that add depth to the hero */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.25;
+  pointer-events: none;
+}

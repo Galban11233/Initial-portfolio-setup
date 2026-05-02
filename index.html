@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jay-El — Portfolio</title>
+
+  <link rel="icon" href="assets/image/favicon.svg" type="image/svg+xml" />
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles — split by section -->
+  <link rel="stylesheet" href="assets/css/index.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
+  <link rel="stylesheet" href="assets/css/features.css?v=3" />
+  <link rel="stylesheet" href="assets/css/about.css?v=2" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+</head>
+<!-- ══════════════════════════════════════════
+  BODY
+════════════════════════════════════════════ -->
+<body class="bg-white text-slate-800">
+
+<!-- ══════════════════════════════════════════
+  STICKY NAVIGATION
+══════════════════════════════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <nav class="mx-auto px-8 py-6 flex items-center justify-between max-w-7xl">
+
+    <!-- Logo: SVG icon + typing text -->
+    <a href="#home" class="flex items-center gap-2 select-none text-white">
+      <!-- Monitor / Code SVG icon -->
+      <svg width="32" height="32" viewBox="0 0 100 100" fill="none"
+           stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="15" y="15" width="70" height="50" rx="10"></rect>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+              font-size="18" fill="currentColor" stroke="none" font-family="monospace">Code</text>
+        <line x1="35" y1="65" x2="30" y2="80"></line>
+        <line x1="65" y1="65" x2="70" y2="80"></line>
+      </svg>
+
+      <span class="logo-typing">Jay-El</span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="hidden md:flex items-center gap-12">
+      <li><a href="#home"     class="nav-link">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#about"    class="nav-link">About</a></li>
+      <li><a href="#contact"  class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- CTA button -->
+    <div class="hidden md:flex items-center">
+      <a href="#contact" class="cta-btn">Get Started</a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition" aria-label="Open menu">
+      <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile dropdown -->
+  <div id="mobileMenu"
+       class="hidden md:hidden bg-white mx-4 mt-1 rounded-2xl shadow-xl px-6 py-5 flex-col gap-4 border border-slate-100">
+    <a href="#home"     class="mobile-link">Home</a>
+    <a href="#features" class="mobile-link">Features</a>
+    <a href="#about"    class="mobile-link">About</a>
+    <a href="#contact"  class="mobile-link">Contact</a>
+    <a href="#contact"  class="cta-btn text-center mt-2">Get Started</a>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+  HERO SECTION
+══════════════════════════════════════════ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden px-6 pb-16 pt-16">
+
+  <!-- Ink splatter blobs -->
+  <div class="ink-splatter ink-1"></div>
+  <div class="ink-splatter ink-2"></div>
+  <div class="ink-splatter ink-3"></div>
+
+  <!-- Floating orbs -->
+  <div class="orb orb-pink"  style="bottom:28%;left:-2%;"></div>
+  <div class="orb orb-blue"  style="bottom:16%;left:2%;"></div>
+  <div class="orb orb-teal"  style="top:10%; right:-1%;"></div>
+  <div class="orb orb-pink2" style="top:5%;  right:4%;"></div>
+
+  <!-- Main grid -->
+  <div class="relative z-10 max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-0 items-center min-h-screen">
+
+    <!-- LEFT: Text -->
+    <div class="flex flex-col gap-6 py-20 pl-4 md:pl-8 lg:pl-12">
+
+      <!-- Greeting with typewriter effect - aligned with logo -->
+      <div class="hero-anim hero-anim-d1 typewriter-wrapper">
+        <span id="typewriter"></span><span id="typed-cursor"></span>
+      </div>
+
+      <!-- Big headline with character split animation -->
+      <h1 class="hero-anim hero-anim-d2 hero-headline" id="hero-headline">
+        <div class="headline-line">I'M A</div>
+        <div class="headline-line">WEB</div>
+        <div class="headline-line">DEVELOPER</div>
+      </h1>
+
+      <!-- Description with fade-slide -->
+      <p class="hero-anim hero-anim-d3 text-white/60 text-lg max-w-sm leading-relaxed">
+        Designer &amp; developer passionate about clean interfaces,
+        meaningful motion, and technology that genuinely connects
+        with people.
+      </p>
+
+      <!-- CTA with magnetic hover -->
+      <div class="hero-anim hero-anim-d4">
+        <a href="#features" class="cta-link magnetic-btn">View My Projects</a>
+      </div>
+
+    </div><!-- /LEFT -->
+
+    <!-- RIGHT: Avatar with float & glow pulse -->
+    <div class="hero-anim hero-anim-d2 avatar-wrap" id="avatar-container">
+      <img
+        src="assets/image/picture.png"
+        alt="Jay-El portrait"
+        class="avatar-img"
+        id="avatar-img"
+      />
+      <div class="avatar-glow" id="avatar-glow"></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+  FEATURES SECTION
+══════════════════════════════════════════ -->
+<section id="features">
+  <div class="features-slider-wrap">
+
+    <!-- ===== IMAGE SLIDER ===== -->
+    <div class="relative reveal" style="transition-delay:0.05s;">
+
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack">
+
+          <!-- Slide 1 -->
+          <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&auto=format&fit=crop&q=80" alt="UI/UX Design"/>
+            <div class="slide-content">
+              <div class="slide-label">01 / UI Design</div>
+              <div class="slide-title">Pixel-Perfect<br>Interfaces</div>
+              <div class="slide-desc">Built around user psychology, intuitive flow, and visual delight.</div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1537884944318-390069bb8665?w=1200&auto=format&fit=crop&q=80" alt="Frontend Development"/>
+            <div class="slide-content">
+              <div class="slide-label">02 / Frontend Dev</div>
+              <div class="slide-title">Fast &amp; Accessible<br>Web Apps</div>
+              <div class="slide-desc">Modern HTML, CSS, JS, and React with responsive precision.</div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80" alt="Backend Systems"/>
+            <div class="slide-content">
+              <div class="slide-label">03 / Backend</div>
+              <div class="slide-title">Robust APIs &amp;<br>Scalable Systems</div>
+              <div class="slide-desc">Server-side architecture designed to grow with you.</div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80" alt="Motion Design"/>
+            <div class="slide-content">
+              <div class="slide-label">04 / Motion</div>
+              <div class="slide-title">Meaningful<br>Animations</div>
+              <div class="slide-desc">Guides attention, provides feedback, and elevates brand storytelling.</div>
+            </div>
+          </div>
+
+          <!-- Slide 5 -->
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&auto=format&fit=crop&q=80" alt="Creative Strategy"/>
+            <div class="slide-content">
+              <div class="slide-label">05 / Strategy</div>
+              <div class="slide-title">Creative<br>Problem Solving</div>
+              <div class="slide-desc">Blending logic and intuition to craft memorable digital experiences.</div>
+            </div>
+          </div>
+
+        </div><!-- /slider-track -->
+
+        <!-- Slide counter -->
+        <div class="slide-counter" id="slideCounter"><span>01</span> / 05</div>
+
+        <!-- Arrow buttons -->
+        <button class="arrow-btn left" id="prevBtn" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button class="arrow-btn right" id="nextBtn" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dots + progress -->
+      <div class="flex items-center gap-2 mt-4 justify-center" id="dotsContainer"></div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <!-- ===== /IMAGE SLIDER ===== -->
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+  ABOUT SECTION
+══════════════════════════════════════════ -->
+<section id="about" class="py-24 px-6 relative overflow-hidden">
+  <div class="about-skills-inner reveal">
+    <span class="about-kicker">Who I Am</span>
+    <h2 class="about-title">Core <span>Technologies</span></h2>
+    <p class="about-copy">I build modern web experiences with a practical full-stack toolkit.</p>
+
+    <div class="skill-carousel" aria-label="Technology skills carousel">
+      <div class="skill-track" id="aboutSkillTrack">
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" />
+          <span>HTML</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" />
+          <span>CSS</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" />
+          <span>Tailwind</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" />
+          <span>Bootstrap</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" />
+          <span>PHP</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel" />
+          <span>Laravel</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React.js" />
+          <span>React.js</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" />
+          <span>Node.js</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" />
+          <span>JavaScript</span>
+        </article>
+        <article class="skill-icon-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" />
+          <span>MySQL</span>
+        </article>
+      </div>
+    </div>
+  </div>
+  <!-- Subtle background tint -->
+  <div class="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-transparent to-pink-50/50
+              dark:from-indigo-950/30 dark:to-pink-950/20 pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+
+    <!-- Image side -->
+    <div class="reveal order-2 md:order-1 flex justify-center">
+      <div class="relative">
+        <div class="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-indigo-300 to-pink-300 opacity-30 blur-3xl scale-110"></div>
+        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/60 dark:border-white/10"
+             style="width:340px;height:380px;">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+            alt="Jay-El working"
+            style="width:100%;height:100%;object-fit:cover;"
+          />
+        </div>
+        <!-- Stat pill -->
+        <div class="absolute -right-6 top-8 glass rounded-2xl px-5 py-4 shadow-xl text-center">
+          <p class="text-3xl font-black grad-text">50+</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">Projects<br/>Delivered</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text side -->
+    <div class="reveal order-1 md:order-2 flex flex-col gap-6">
+      <span class="inline-block self-start px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest
+                   bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300
+                   border border-pink-100 dark:border-pink-700">✦ Who I Am</span>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-slate-800 dark:text-white leading-tight">
+        Turning ideas into <span class="grad-text">reality.</span>
+      </h2>
+      <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+        Hi, I'm <strong class="text-slate-700 dark:text-slate-200">Jay-El</strong> — a full-stack designer and developer
+        based in the Philippines. I love sitting at the intersection of art and engineering, creating
+        products that are as beautiful as they are functional.
+      </p>
+      <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+        My workflow is rooted in empathy for users, obsession with quality, and a constant drive to push
+        creative boundaries. Whether solo or as part of a team, I bring clarity and craft to every project.
+      </p>
+      <!-- Skill pills -->
+      <div class="flex flex-wrap gap-2 pt-2">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300">React</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-300">Tailwind CSS</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 dark:bg-pink-900/50 text-pink-600 dark:text-pink-300">Figma</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300">Node.js</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-300">PostgreSQL</span>
+      </div>
+      <a href="#contact"
+         class="self-start grad-bg text-white font-semibold px-7 py-3 rounded-xl shadow hover:opacity-90 hover:scale-105 transition-all duration-200">
+        Let's Collaborate →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+  CONTACT SECTION
+══════════════════════════════════════════ -->
+<section id="contact" class="py-24 px-6">
+  <div class="max-w-2xl mx-auto">
+
+    <!-- Heading -->
+    <div class="text-center mb-14 reveal">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest
+                   bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300
+                   border border-indigo-100 dark:border-indigo-700 mb-4">✦ Say Hello</span>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-slate-800 dark:text-white">
+        Get in <span class="grad-text">Touch</span>
+      </h2>
+      <p class="mt-4 text-slate-500 dark:text-slate-400">
+        Have a project in mind? I'd love to hear from you.
+      </p>
+    </div>
+
+    <!-- Form card -->
+    <div class="reveal glass rounded-3xl p-8 shadow-xl">
+      <form id="contactForm" novalidate class="flex flex-col gap-5">
+
+        <!-- Name -->
+        <div>
+          <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+            Full Name <span class="text-pink-500">*</span>
+          </label>
+          <input id="name" type="text" placeholder="Jay-El Santos"
+            class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200
+                   dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-indigo-400 transition" />
+          <p id="nameErr" class="hidden text-xs text-pink-500 mt-1">Please enter your full name.</p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+            Email Address <span class="text-pink-500">*</span>
+          </label>
+          <input id="email" type="email" placeholder="hello@jayel.dev"
+            class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200
+                   dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-indigo-400 transition" />
+          <p id="emailErr" class="hidden text-xs text-pink-500 mt-1">Please enter a valid email address.</p>
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label for="message" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+            Message <span class="text-pink-500">*</span>
+          </label>
+          <textarea id="message" rows="5" placeholder="Tell me about your project..."
+            class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200
+                   dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-indigo-400 transition resize-none"></textarea>
+          <p id="msgErr" class="hidden text-xs text-pink-500 mt-1">Please enter a message.</p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+          class="grad-bg text-white font-semibold py-3.5 rounded-xl shadow-lg hover:opacity-90 hover:scale-[1.02]
+                 transition-all duration-200 active:scale-100">
+          Send Message ✉️
+        </button>
+
+        <!-- Success message -->
+        <div id="successMsg" class="hidden text-center py-4 px-6 rounded-xl bg-green-50 dark:bg-green-900/30
+                                     border border-green-200 dark:border-green-700">
+          <p class="text-green-600 dark:text-green-400 font-semibold">🎉 Message sent! I'll get back to you soon.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+  FOOTER
+══════════════════════════════════════════ -->
+<footer class="border-t border-slate-200 dark:border-slate-800 py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+    <!-- Logo -->
+    <a href="#home" class="font-display font-black text-2xl tracking-widest grad-text">Jay&#8209;El</a>
+
+    <!-- Links -->
+    <ul class="flex flex-wrap justify-center gap-6 text-sm text-slate-500 dark:text-slate-400">
+      <li><a href="#home"     class="hover:text-indigo-500 transition">Home</a></li>
+      <li><a href="#features" class="hover:text-indigo-500 transition">Features</a></li>
+      <li><a href="#about"    class="hover:text-indigo-500 transition">About</a></li>
+      <li><a href="#contact"  class="hover:text-indigo-500 transition">Contact</a></li>
+    </ul>
+
+    <!-- Social icons -->
+    <div class="flex items-center gap-4">
+      <a href="#" aria-label="GitHub"
+         class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center
+                text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition text-sm">
+        GH
+      </a>
+      <a href="#" aria-label="LinkedIn"
+         class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center
+                text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition text-sm">
+        in
+      </a>
+      <a href="#" aria-label="Twitter"
+         class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center
+                text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition text-sm">
+        𝕏
+      </a>
+    </div>
+  </div>
+  <p class="text-center text-xs text-slate-400 dark:text-slate-600 mt-8">
+    © 2025 Jay-El. Crafted with ❤️ and a lot of ☕
+  </p>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+  SCROLL-TO-TOP BUTTON
+══════════════════════════════════════════ -->
+<button id="scrollTop" aria-label="Scroll to top"
+  class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full grad-bg text-white shadow-xl
+         flex items-center justify-center text-lg hidden-btn">
+  ↑
+</button>
+
+<!-- Section JavaScript — loaded in dependency order -->
+<script src="assets/js/main.js"></script>    <!-- dark mode, hamburger, scroll blur -->
+<script src="assets/js/index.js"></script>
+<script src="assets/js/navbar.js"></script>
+<script src="assets/js/about.js?v=2"></script>
+<script src="assets/js/features.js?v=3"></script>
+</body>
+</html>

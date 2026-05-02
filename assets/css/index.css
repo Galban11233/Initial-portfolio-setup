@@ -1,0 +1,504 @@
+/* ==============================================
+   style.css
+   Custom styles for Jay-El Portfolio Website
+   Works alongside Tailwind CSS utility classes
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=DM+Serif+Display:ital@0;1&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0f0f12;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* ── Gradient Text ── */
+.grad-text {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient Background ── */
+.grad-bg { background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); }
+
+/* ── Glass ── */
+.glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ── Scroll Reveal ── */
+.reveal { opacity:0; transform:translateY(36px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ================================================
+   ENHANCED HERO ANIMATIONS
+   Professional smooth motion system
+   ================================================ */
+
+/* ── 1. Hero Entrance Sequence ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-anim {
+  opacity: 0;
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-anim-d1 { animation-delay: 0.15s; }
+.hero-anim-d2 { animation-delay: 0.35s; }
+.hero-anim-d3 { animation-delay: 0.55s; }
+.hero-anim-d4 { animation-delay: 0.75s; }
+
+/* ── Typewriter Wrapper Alignment ── */
+.typewriter-wrapper {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5em;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  padding-left: 0; /* No extra padding - inherits from parent */
+}
+
+/* Ensure typewriter text is visible */
+#typewriter {
+  display: inline;
+  white-space: pre;
+  color: inherit;
+}
+
+#typed-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: linear-gradient(180deg, #a855f7, #ec4899);
+  margin-left: 4px;
+  animation: blink 0.8s step-end infinite;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ── 3. Headline Character Reveal ── */
+.headline-line {
+  display: block;
+  overflow: hidden;
+}
+
+#hero-headline .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: charReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes charReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 4. Avatar Float & Glow Pulse ── */
+#avatar-img {
+  animation: avatarFloat 6s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+#avatar-img:hover {
+  transform: scale(1.03) translateY(-5px);
+  filter: drop-shadow(0 0 60px rgba(168, 85, 247, 0.4));
+}
+
+@keyframes avatarFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+#avatar-glow {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+
+/* ── 5. Magnetic Button Effect ── */
+.magnetic-btn {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+              color 0.25s ease, 
+              border-color 0.25s ease;
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magnetic-btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.magnetic-btn:hover {
+  color: #a855f7;
+  border-color: transparent;
+}
+
+/* ── 6. Enhanced Orb Animations ── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbFloat 5s ease-in-out infinite alternate,
+             orbGlow 3s ease-in-out infinite alternate;
+}
+
+.orb-pink  { 
+  width: 64px; height: 64px; 
+  background: radial-gradient(circle at 35% 35%, #f9a8d4, #ec4899); 
+  box-shadow: 0 0 30px rgba(236,72,153,.45); 
+  animation-delay: 0s, 0.5s; 
+}
+
+.orb-blue  { 
+  width: 82px; height: 82px; 
+  background: radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6); 
+  box-shadow: 0 0 40px rgba(59,130,246,.45); 
+  animation-delay: 1s, 1.5s; 
+}
+
+.orb-teal  { 
+  width: 72px; height: 72px; 
+  background: radial-gradient(circle at 35% 35%, #5eead4, #14b8a6); 
+  box-shadow: 0 0 35px rgba(20,184,166,.45); 
+  animation-delay: 0.5s, 0s; 
+}
+
+.orb-pink2 { 
+  width: 44px; height: 44px; 
+  background: radial-gradient(circle at 35% 35%, #fca5a5, #f87171); 
+  box-shadow: 0 0 24px rgba(248,113,113,.45); 
+  animation-delay: 1.5s, 2s; 
+}
+
+@keyframes orbFloat {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-18px) scale(1.06); }
+}
+
+@keyframes orbGlow {
+  from { filter: blur(0px); opacity: 0.8; }
+  to   { filter: blur(2px); opacity: 1; }
+}
+
+/* ── 7. Ink Splatter Subtle Drift ── */
+.ink-splatter { 
+  position: absolute; 
+  pointer-events: none; 
+  animation: inkDrift 20s ease-in-out infinite alternate;
+}
+
+.ink-1 {
+  width: 520px; height: 420px;
+  background: radial-gradient(ellipse at center, rgba(30,30,38,1) 0%, rgba(22,22,30,.75) 40%, transparent 75%);
+  top: -60px; left: -80px;
+  transform: rotate(-15deg) scale(1.2);
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  filter: blur(2px);
+  --rot: -15deg;
+  animation-delay: 0s;
+}
+
+.ink-2 {
+  width: 620px; height: 500px;
+  background: radial-gradient(ellipse at center, rgba(26,26,35,.95) 0%, rgba(18,18,26,.65) 45%, transparent 72%);
+  top: 80px; left: 50px;
+  transform: rotate(8deg);
+  border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+  filter: blur(3px);
+  --rot: 8deg;
+  animation-delay: -7s;
+}
+
+.ink-3 {
+  width: 460px; height: 380px;
+  background: radial-gradient(ellipse at center, rgba(28,28,38,.9) 0%, rgba(18,18,28,.55) 50%, transparent 78%);
+  bottom: 40px; left: 100px;
+  transform: rotate(-5deg) scale(1.1);
+  border-radius: 55% 45% 50% 50% / 42% 58% 42% 58%;
+  filter: blur(2px);
+  --rot: -5deg;
+  animation-delay: -14s;
+}
+
+@keyframes inkDrift {
+  from { transform: rotate(var(--rot, 0deg)) scale(1); }
+  to   { transform: rotate(calc(var(--rot, 0deg) + 3deg)) scale(1.02); }
+}
+
+/* ── 8. Ambient Particle Dust ── */
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: dustFloat 15s linear infinite;
+}
+
+@keyframes dustFloat {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+}
+
+/* ================================================
+   HERO — DARK EDITION
+   ================================================ */
+#home {
+  background: #0f0f12;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ── Hero Headline ── */
+.hero-headline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(52px, 7.5vw, 96px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -2px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* ── CTA Link ── */
+.cta-link {
+  display: inline-block; 
+  color: #fff; 
+  font-size: 17px; 
+  font-weight: 700;
+  text-decoration: none; 
+  padding-bottom: 4px; 
+  border-bottom: 2.5px solid #fff;
+  letter-spacing: .01em; 
+  transition: color .25s, border-color .25s;
+}
+
+.cta-link:hover { 
+  color: #a855f7; 
+  border-color: #a855f7; 
+}
+
+/* ── Avatar ── */
+.avatar-wrap {
+  position: relative; 
+  display: flex;
+  align-items: flex-end; 
+  justify-content: center;
+  height: 50%; 
+  min-height: 100px;
+}
+
+.avatar-img {
+  position: relative; 
+  z-index: 2;
+  width: 500%; 
+  max-width: 520px; 
+  height: 580px;
+  object-fit: cover; 
+  object-position: center top;
+  filter: drop-shadow(0 0 40px rgba(0,0,0,.7));
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+.avatar-glow {
+  position: absolute; 
+  bottom: 0; 
+  left: 50%; 
+  transform: translateX(-50%);
+  width: 360px; 
+  height: 360px;
+  background: radial-gradient(circle, rgba(99,102,241,.22) 0%, transparent 70%);
+  border-radius: 50%; 
+  z-index: 1; 
+  filter: blur(24px);
+}
+
+/* ── Social Buttons ── */
+.social-btn {
+  width: 44px; 
+  height: 44px; 
+  border-radius: 12px;
+  border: 1.5px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.06);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  cursor: pointer; 
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+  backdrop-filter: blur(8px); 
+  text-decoration: none;
+}
+
+.social-btn:hover { 
+  border-color: #6366f1; 
+  transform: translateY(-3px); 
+  box-shadow: 0 8px 20px rgba(99,102,241,.3); 
+}
+
+.social-btn svg { 
+  width: 18px; 
+  height: 18px; 
+  fill: rgba(255,255,255,.8); 
+}
+
+/* ── Font Helpers ── */
+.font-display       { font-family: 'DM Sans', sans-serif; }
+.font-serif-display { font-family: 'DM Serif Display', serif; font-style: italic; }
+
+/* ── Eyebrow Badge ── */
+.eyebrow-badge {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px;
+  font-size: 11px; 
+  font-weight: 700; 
+  letter-spacing: .18em; 
+  text-transform: uppercase;
+  color: #818cf8; 
+  background: rgba(99,102,241,.1); 
+  border: 1px solid rgba(99,102,241,.25);
+  padding: 6px 14px; 
+  border-radius: 9999px;
+}
+
+.eyebrow-dot { 
+  width: 6px; 
+  height: 6px; 
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); 
+  border-radius: 50%; 
+}
+
+/* ── Scroll Hint ── */
+.scroll-hint { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  font-size: 11px; 
+  letter-spacing: .12em; 
+  text-transform: uppercase; 
+  color: rgba(255,255,255,.3); 
+  font-weight: 600; 
+}
+
+.scroll-line { 
+  width: 40px; 
+  height: 1px; 
+  background: linear-gradient(90deg, #6366f1, transparent); 
+}
+
+/* ── Float Badges ── */
+.float-badge        { position: absolute; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.float-badge-avail  { bottom: -1rem; left: -1.5rem; }
+.float-badge-stat   { top: -1rem; right: -1.5rem; }
+
+.avail-dot {
+  width: 8px; 
+  height: 8px; 
+  background: #22c55e; 
+  border-radius: 50%; 
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(34,197,94,.25); 
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,.25); }
+  50%      { box-shadow: 0 0 0 6px rgba(34,197,94,.1); }
+}
+
+/* ── Feature Card ── */
+.feature-card { 
+  transition: transform .3s ease, box-shadow .3s ease; 
+}
+
+.feature-card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: 0 24px 48px -12px rgba(139,92,246,.25); 
+}
+
+/* ── Nav Link ── */
+.nav-link::after {
+  content: ''; 
+  display: block; 
+  height: 2px; 
+  width: 0;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width .3s ease; 
+  border-radius: 9999px;
+}
+
+.nav-link:hover::after { 
+  width: 100%; 
+}
+
+/* ── Scroll Top ── */
+#scrollTop { 
+  transition: opacity .3s, transform .3s; 
+}
+
+#scrollTop.hidden-btn { 
+  opacity: 0; 
+  pointer-events: none; 
+  transform: translateY(16px); 
+}
+
+/* ── Toggle ── */
+.toggle-track { 
+  transition: background .3s; 
+}
+
+.toggle-thumb { 
+  transition: transform .3s; 
+}
+
+/* ── Blob (compat) ── */
+.blob { 
+  position: absolute; 
+  border-radius: 9999px; 
+  filter: blur(80px); 
+  opacity: .25; 
+  pointer-events: none; 
+}

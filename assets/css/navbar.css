@@ -1,0 +1,297 @@
+/* ==============================================
+   navbar.css
+   Dark-theme header — fits the dark hero section
+   Left logo, center nav, right CTA
+   ============================================== */
+
+/* ── Navbar Container ────────────────────────── */
+nav,
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  /* Transparent by default — glass on scroll (JS adds .scrolled) */
+  background: transparent;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease,
+              box-shadow 0.4s ease, padding 0.3s ease;
+}
+
+/* Scrolled state — glass effect kicks in */
+nav.scrolled,
+.navbar.scrolled {
+  background: rgba(15, 15, 18, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+  padding: 14px 48px;
+}
+
+
+/* ── Logo: Typing Text ───────────────────────── */
+.logo-typing {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff !important;          /* force white — overrides any inherited color */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Kill any child color inheritance (SVG, spans, icons) */
+.logo-typing *,
+.logo-typing svg,
+.logo-typing svg path,
+.logo-typing svg rect,
+.logo-typing svg circle {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: none !important;
+}
+
+/* Icon box — blends into dark bg, no visible border */
+.logo-typing .logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgb(255, 255, 255);   /* barely visible */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: rgb(255, 255, 255) !important;
+  background: transparent;                         /* no fill — invisible on dark */
+}
+
+/* Blinking | cursor — white, not purple, so it doesn't pop */
+.logo-typing::after {
+  content: '|';
+  margin-left: 1px;
+  color: rgba(255, 255, 255, 0.4);   /* subtle — matches the dark bg feel */
+  animation: cursorBlink 1s step-end infinite;
+  font-weight: 300;
+}
+
+@keyframes cursorBlink {
+  50% { opacity: 0; }
+}
+
+
+/* ── Nav Links ───────────────────────────────── */
+.nav-link {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  padding-bottom: 4px;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
+
+/* Animated gradient underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+
+/* ── CTA Button ──────────────────────────────── */
+.cta-btn {
+  background: #ffffff;
+  color: #0f0f12;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 999px;
+  transition: background 0.25s ease, color 0.25s ease,
+              transform 0.2s ease, box-shadow 0.25s ease;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta-btn:hover {
+  background: #a855f7;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35);
+}
+
+/* Alternate: gradient CTA */
+.cta-btn.grad {
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(168, 85, 247, 0.3);
+}
+
+.cta-btn.grad:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(168, 85, 247, 0.45);
+}
+
+
+/* ── Mobile Hamburger ────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Open state */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ── Mobile Dropdown ─────────────────────────── */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 14, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  z-index: 40;
+  /* Hidden by default */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-link {
+  font-size: 28px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-link:hover {
+  color: #ffffff;
+  transform: translateX(6px);
+}
+
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 768px) {
+  nav,
+  .navbar {
+    padding: 18px 24px;
+  }
+
+  nav.scrolled,
+  .navbar.scrolled {
+    padding: 12px 24px;
+  }
+
+  .nav-center {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* Header entrance matches the hero's soft fade-slide intro */
+#navbar {
+  opacity: 0;
+  transform: translateY(-28px);
+  animation: navIntro 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+  will-change: transform, opacity;
+}
+
+#navbar nav > a,
+#navbar nav > ul,
+#navbar nav > div,
+#navbar #menuBtn {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: navItemIntro 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#navbar nav > a { animation-delay: 0.22s; }
+#navbar nav > ul { animation-delay: 0.34s; }
+#navbar nav > div { animation-delay: 0.46s; }
+#navbar #menuBtn { animation-delay: 0.34s; }
+
+@keyframes navIntro {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navItemIntro {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navbar,
+  #navbar nav > a,
+  #navbar nav > ul,
+  #navbar nav > div,
+  #navbar #menuBtn {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
